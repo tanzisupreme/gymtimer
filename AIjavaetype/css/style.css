@@ -19,6 +19,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .ghost{background:none}
 input,textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
 textarea{min-height:140px;font:13px/1.4 ui-monospace,Menlo,monospace}
+.setting{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.setting>span{display:flex;flex-direction:column}.setting input[type=checkbox]{width:22px;height:22px;accent-color:var(--red);flex:none}
+input.volume{width:100%;padding:0;margin:12px 0 16px;accent-color:var(--red)}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:14px}
 .h1{font:800 30px/1.1 "Barlow Condensed",Impact,sans-serif}
 .badge{border:1px solid var(--red);color:var(--red);border-radius:99px;padding:2px 10px;font-size:13px;white-space:nowrap}

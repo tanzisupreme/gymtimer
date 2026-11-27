@@ -13,9 +13,8 @@ const main=!R.timed?`<button class="pri big" data-a="done">Fatto</button>`:R.pau
 return`<div class="sess ${rest?"rest":""}"><div class="bar"><i style="width:${R.i/R.steps.length*100}%"></i></div><div class="mut">${rest?"Recupero":"Esercizio "+(st.ei+1)+" di "+S.cur.length+", serie "+st.set+" di "+e.s}</div><div class="name">${rest?"Recupera":esc(e.n)}</div><div class="ringw"><svg viewBox="0 0 200 200"><circle class="rb" cx="100" cy="100" r="90"/><circle id="rg" class="rf" cx="100" cy="100" r="90" style="stroke-dashoffset:${R.timed?C*(1-R.left/R.dur):0}"/></svg><div class="rt">${center}</div></div><div class="mut">Poi: ${nxt}</div><div class="ctr"><button data-a="back" aria-label="Indietro" ${R.i?"":"disabled"}>◀</button>${main}<button data-a="skip" aria-label="Salta">▶</button></div><div class="ctr" style="margin-top:0">${rest&&R.timed?'<button class="big" style="min-height:48px;font-size:16px" data-a="add15">+15 secondi</button>':""}<button class="big ghost" style="min-height:48px;font-size:16px;width:auto" data-a="stop">${R.stopArm?"Tocca ancora per terminare":"Termina"}</button></div></div>`}
 function upd(){const t=$("#tm"),g=$("#rg");if(t)t.textContent=fmt(R.left);if(g)g.style.strokeDashoffset=C*(1-R.left/R.dur)}
 setInterval(()=>{if(!R||R.done||!R.timed||R.paused)return;const ms=R.end-Date.now(),left=Math.max(0,Math.ceil(ms/1000));
-if(left!==R.left){R.left=left;upd();if(left>0&&left<=3)beep(660,90)}
+if(left!==R.left){R.left=left;upd();if(S.set.countdown&&left>0&&left<=3)beep(660,90)}
 if(ms<=0){timerEnd();if(R.steps[R.i].k==="work")R.sets++;advance()}},150);
 function render(){document.body.classList.toggle("run",!!R);
 $("#app").innerHTML=R?sessionHTML():S.view==="editor"?editorHTML():presetsHTML();
-document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.view));
-$("#bs").textContent=S.set.sound?"Suono on":"Suono off";$("#bv").textContent=S.set.vib?"Vibra on":"Vibra off"}
+document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.view))}

@@ -5,6 +5,15 @@ function undoable(){const p=JSON.stringify({c:S.cur,n:S.name,s:S.snap,p:S.preset
 /* modal */
 const modal=h=>{$("#ov").innerHTML='<div class="sheet">'+h+"</div>";$("#ov").classList.add("open")};
 const closeModal=()=>{$("#ov").classList.remove("open");$("#ov").innerHTML=""};
+function settingsDialog(){modal(`<h2>Impostazioni</h2>
+<label class="setting"><span><b>Suoni</b><span class="mut sm">Avvisi audio durante l’allenamento</span></span><input type="checkbox" data-set="sound" ${S.set.sound?"checked":""}></label>
+<label class="setting"><span><b>Volume</b><span class="mut sm">Regola il volume degli avvisi</span></span><output id="volumeValue">${S.set.volume}%</output></label>
+<input class="volume" type="range" min="0" max="100" step="5" value="${S.set.volume}" data-set="volume" aria-label="Volume avvisi">
+<label class="setting"><span><b>Vibrazione</b><span class="mut sm">Vibra al termine di timer e recuperi</span></span><input type="checkbox" data-set="vib" ${S.set.vib?"checked":""}></label>
+<label class="setting"><span><b>Conto alla rovescia</b><span class="mut sm">Segnale sonoro negli ultimi 3 secondi</span></span><input type="checkbox" data-set="countdown" ${S.set.countdown?"checked":""}></label>
+<label class="setting"><span><b>Tieni acceso lo schermo</b><span class="mut sm">Durante la sessione, se supportato dal browser</span></span><input type="checkbox" data-set="keepScreenOn" ${S.set.keepScreenOn?"checked":""}></label>
+<p class="mut sm">La vibrazione e lo schermo sempre acceso dipendono dal supporto del dispositivo e del browser.</p>
+<div class="bar2"><button class="pri" data-a="close">Chiudi</button></div>`)}
 /* views */
 function editorHTML(){const n=S.cur.length,sets=S.cur.reduce((a,e)=>a+e.s,0);
 let h=`<div class="top"><div><div class="h1">${esc(S.name||"Nuovo allenamento")}</div><div class="mut sm">${n} esercizi, ${sets} serie${n?", circa "+est()+" min":""}</div></div>${dirty()?'<span class="badge">Non salvato</span>':""}</div>`;

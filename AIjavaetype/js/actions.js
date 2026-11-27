@@ -4,8 +4,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-a]");if(
 if(a==="close"&&b.id==="ovbg"&&ev.target!==b)return;
 switch(a){
 case"nav":S.view=b.dataset.v;render();break;
-case"snd":S.set.sound=!S.set.sound;persist();render();break;
-case"vib":S.set.vib=!S.set.vib;persist();render();break;
+case"settings":settingsDialog();break;
 case"undo":if(U)U();U=null;$("#toast").classList.remove("on");break;
 case"add":{const l=S.cur[S.cur.length-1];D={i:-1,e:l?{...l,n:""}:{n:"",s:3,r:10,w:0,t:60}};exDialog();break}
 case"edit":D={i,e:{...S.cur[i]}};exDialog();break;
@@ -35,3 +34,5 @@ case"close-s":R=null;unwake();render();break;
 }});
 document.addEventListener("keydown",ev=>{if(ev.key==="Enter"){if(ev.target.id==="nm")$("[data-a=exok]").click();if(ev.target.id==="pn")$("[data-a=saveok]").click()}if(ev.key==="Escape")closeModal()});
 $("#ov").addEventListener("click",ev=>{if(ev.target.id==="ov")closeModal()});
+document.addEventListener("input",ev=>{if(ev.target.matches('[data-set="volume"]'))$("#volumeValue").textContent=ev.target.value+"%"});
+document.addEventListener("change",ev=>{const el=ev.target.closest("[data-set]");if(!el)return;const key=el.dataset.set;S.set[key]=key==="volume"?clamp(+el.value,0,100):el.checked;persist();if(key==="keepScreenOn"){if(S.set.keepScreenOn)wake();else unwake()}});

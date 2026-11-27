@@ -16,6 +16,7 @@ Timer per allenamenti: esercizi con serie, ripetizioni, timer e recupero, schede
 
 ## Come usarla
 Apri `index.html` nel browser: funziona subito.
+Il pulsante **Impostazioni** permette di regolare suoni, volume, vibrazione, avviso negli ultimi tre secondi e schermo sempre acceso durante l’allenamento (se supportato).
 Per installazione e uso offline serve un server (il service worker non parte da file://):
 
     python3 -m http.server 8080
