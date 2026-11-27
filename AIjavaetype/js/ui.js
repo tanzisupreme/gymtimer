@@ -5,7 +5,12 @@ function undoable(){const p=JSON.stringify({c:S.cur,n:S.name,s:S.snap,p:S.preset
 /* modal */
 const modal=h=>{$("#ov").innerHTML='<div class="sheet">'+h+"</div>";$("#ov").classList.add("open")};
 const closeModal=()=>{$("#ov").classList.remove("open");$("#ov").innerHTML=""};
-function settingsDialog(){modal(`<h2>Impostazioni</h2>
+function settingsDialog(){modal(`<h2>Impostazioni</h2><div class="settings-section-title">Aspetto e schermo</div>
+<label class="setting setting-select"><span><b>Tema</b><span class="mut sm">Scegli come appare l’app</span></span><select data-set="theme" aria-label="Tema"><option value="system" ${S.set.theme==="system"?"selected":""}>Automatico</option><option value="light" ${S.set.theme==="light"?"selected":""}>Chiaro</option><option value="dark" ${S.set.theme==="dark"?"selected":""}>Scuro</option></select></label>
+<label class="setting setting-select"><span><b>Orientamento</b><span class="mut sm">Preferisci verticale o orizzontale</span></span><select data-set="orientation" aria-label="Orientamento schermo"><option value="auto" ${S.set.orientation==="auto"?"selected":""}>Automatico</option><option value="portrait" ${S.set.orientation==="portrait"?"selected":""}>Verticale</option><option value="landscape" ${S.set.orientation==="landscape"?"selected":""}>Orizzontale</option></select></label>
+<p class="setting-note">Il blocco dell’orientamento è disponibile solo su alcuni browser e dispositivi; spesso richiede l’app installata o lo schermo intero.</p>
+<label class="setting"><span><b>Animazioni</b><span class="mut sm">Transizioni e movimenti dell’interfaccia</span></span><input type="checkbox" data-set="animations" ${S.set.animations?"checked":""}></label>
+<div class="settings-section-title settings-section-gap">Allenamento</div>
 <label class="setting"><span><b>Suoni</b><span class="mut sm">Avvisi audio durante l’allenamento</span></span><input type="checkbox" data-set="sound" ${S.set.sound?"checked":""}></label>
 <label class="setting"><span><b>Volume</b><span class="mut sm">Regola il volume degli avvisi</span></span><output id="volumeValue">${S.set.volume}%</output></label>
 <input class="volume" type="range" min="0" max="100" step="5" value="${S.set.volume}" data-set="volume" aria-label="Volume avvisi">

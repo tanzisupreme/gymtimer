@@ -22,7 +22,7 @@ case"delp":{const u=undoable(),p=S.presets[i];S.presets.splice(i,1);if(S.name&&S
 case"backup":modal(`<h2>Backup schede</h2><p class="mut sm">Copia il testo per salvarlo altrove. Per ripristinare, incolla un backup qui sotto e premi Importa.</p><textarea id="bk">${esc(JSON.stringify(S.presets))}</textarea><div class="bar2"><button data-a="copy">Copia</button><button class="pri" data-a="imp">Importa</button><button class="ghost" data-a="close">Chiudi</button></div>`);break;
 case"copy":{const t=$("#bk");t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast("Copiato"),()=>toast("Seleziona il testo e copialo a mano"))}catch(e){toast("Seleziona il testo e copialo a mano")}break}
 case"imp":{try{const arr=JSON.parse($("#bk").value);if(!Array.isArray(arr))throw 0;let n=0;arr.forEach(p=>{if(!p||!p.name||!Array.isArray(p.ex))return;const q={name:String(p.name).slice(0,40),ex:p.ex.map(clean)},j=S.presets.findIndex(x=>x.name.toLowerCase()===q.name.toLowerCase());j>=0?S.presets[j]=q:S.presets.push(q);n++});persist();closeModal();render();toast(n+" schede importate")}catch(e){toast("Il testo non è un backup valido")}break}
-case"start":if(!S.cur.length)break;R={steps:build(),i:0,sets:0,t0:Date.now()};ac();wake();enter(0);break;
+case"start":if(!S.cur.length)break;if(S.set.orientation!=="auto")applyOrientation(S.set.orientation,false);R={steps:build(),i:0,sets:0,t0:Date.now()};ac();wake();enter(0);break;
 case"pause":R.rem=R.end-Date.now();R.paused=true;render();break;
 case"resume":R.end=Date.now()+R.rem;R.paused=false;render();break;
 case"add15":if(R.paused)R.rem+=15000;else R.end+=15000;R.dur+=15;R.left+=15;upd();break;
@@ -35,4 +35,4 @@ case"close-s":R=null;unwake();render();break;
 document.addEventListener("keydown",ev=>{if(ev.key==="Enter"){if(ev.target.id==="nm")$("[data-a=exok]").click();if(ev.target.id==="pn")$("[data-a=saveok]").click()}if(ev.key==="Escape")closeModal()});
 $("#ov").addEventListener("click",ev=>{if(ev.target.id==="ov")closeModal()});
 document.addEventListener("input",ev=>{if(ev.target.matches('[data-set="volume"]'))$("#volumeValue").textContent=ev.target.value+"%"});
-document.addEventListener("change",ev=>{const el=ev.target.closest("[data-set]");if(!el)return;const key=el.dataset.set;S.set[key]=key==="volume"?clamp(+el.value,0,100):el.checked;persist();if(key==="keepScreenOn"){if(S.set.keepScreenOn)wake();else unwake()}});
+document.addEventListener("change",ev=>{const el=ev.target.closest("[data-set]");if(!el)return;const key=el.dataset.set;const value=key==="volume"?clamp(+el.value,0,100):el.type==="checkbox"?el.checked:el.value;S.set[key]=value;persist();if(key==="theme"||key==="animations")applyAppearance();if(key==="orientation")applyOrientation(value);if(key==="keepScreenOn"){if(S.set.keepScreenOn)wake();else unwake()}});
